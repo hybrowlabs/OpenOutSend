@@ -31,7 +31,7 @@ jobs:
   # cannot drift. The cost is accepted: every commit that passes CI is public and
   # permanent, so `main` is the release branch and `needs: test` is the whole gate.
   publish-pypi:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.repository == 'eracle/OpenOutSend'
     needs: test
     runs-on: ubuntu-latest
     # Required: the PyPI trusted publisher is registered against this workflow filename
